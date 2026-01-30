@@ -1,0 +1,15 @@
+﻿@model StudentManagementSystem.Models.Student
+@{
+    ViewBag.Title = "Add Student";
+}
+
+<h2 style="margin-bottom:20px;">Add Student</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.Partial("_StudentForm", Model)
+
+    <div class="form-row">
+        <input type="submit" value="Save" />
+    </div>
+}

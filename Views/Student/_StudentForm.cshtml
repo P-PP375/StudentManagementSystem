@@ -1,0 +1,30 @@
+﻿@model StudentManagementSystem.Models.Student
+
+<div class="form-row">
+    <label>Name</label>
+    @Html.TextBoxFor(m => m.Name)
+    @Html.ValidationMessageFor(m => m.Name)
+</div>
+
+<div class="form-row">
+    <label>Email</label>
+    @Html.TextBoxFor(m => m.Email)
+    @Html.ValidationMessageFor(m => m.Email)
+</div>
+
+<div class="form-row">
+    <label>Date of Birth</label>
+    @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}", new { type = "date" })
+</div>
+
+<div class="form-row">
+    <label>Course</label>
+    @Html.DropDownListFor(m => m.Course,
+        new SelectList(new[] { "C#", "Java", "Python","React.Js", "Angular"}),
+        "--Select--")
+</div>
+
+<div class="form-row">
+    <label>Mobile</label>
+    @Html.TextBoxFor(m => m.MobileNumber)
+</div>

@@ -1,0 +1,114 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Student>
+
+@{
+    ViewBag.Title = "Student List";
+}
+
+<h2 style="margin-bottom:20px;">Student List</h2>
+
+<form method="get" style="margin-bottom:20px;">
+    <label style="margin-right:10px;">Search Name:</label>
+    <input type="text"
+           name="search"
+           value="@Request["search"]"
+           style="margin-right:20px; padding:4px;" />
+
+    <label style="margin-right:10px;">Course:</label>
+    <select name="course" style="margin-right:20px; padding:4px;">
+        <option value="">All</option>
+        @if (ViewBag.CourseList != null)
+        {
+            foreach (string c in ViewBag.CourseList)
+            {
+                <option value="@c"
+                        @(Request["course"] == c ? "selected" : "")>
+                    @c
+                </option>
+            }
+        }
+    </select>
+
+    <input type="submit" value="Search" style="padding:5px 10px;" />
+</form>
+
+<!--Buttons-->
+<div style="margin-bottom:20px;">
+    <a href="/Student/Create">Add Student</a>
+    &nbsp;&nbsp;&nbsp;
+
+    <!--Excel Import -->
+    <form action="/Student/ImportExcel"
+          method="post"
+          enctype="multipart/form-data"
+          style="display:inline;"
+          onsubmit="return validateExcel();">
+
+        <input type="file" name="file" id="excelFile" />
+        <input type="submit" value="Import Excel" />
+    </form>
+
+    &nbsp;&nbsp;&nbsp;
+
+    <!--Excel Export -->
+    <a href="/Student/ExportExcel?search=@Request["search"]&course=@Request["course"]">
+        Export Excel
+    </a>
+
+    &nbsp;&nbsp;&nbsp;
+</div>
+
+<!-- Error message -->
+@if (TempData["Error"] != null)
+{
+    <div style="color:red; margin-bottom:10px;">
+        @TempData["Error"]
+    </div>
+}
+
+<!-- Student Table -->
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <tr style="background-color:#f2f2f2;">
+        <th align="left">Name</th>
+        <th align="left">Email</th>
+        <th align="left">Date Of Birth</th>
+        <th align="left">Course</th>
+        <th align="left">Mobile Number</th>
+        <th align="left">Action</th>
+    </tr>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.DateOfBirth.ToShortDateString()</td>
+                <td>@item.Course</td>
+                <td>@item.MobileNumber</td>
+                <td>
+                    <a href="/Student/Edit/@item.Id">Edit</a> |
+                    <a href="/Student/Delete/@item.Id"
+                       onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="6" align="center">No records found</td>
+        </tr>
+    }
+</table>
+
+<script>
+    function validateExcel() {
+        var file = document.getElementById("excelFile").value;
+        if (file === "") {
+            alert("Please select an Excel file before importing.");
+            return false;
+        }
+        return true;
+    }
+</script>

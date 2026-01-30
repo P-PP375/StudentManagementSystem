@@ -1,0 +1,17 @@
+﻿@model StudentManagementSystem.Models.Student
+@{
+    ViewBag.Title = "Edit Student";
+}
+
+<h2 style="margin-bottom:20px;">Edit Student</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.Id)
+
+    @Html.Partial("_StudentForm", Model)
+
+    <div class="form-row">
+        <input type="submit" value="Update" />
+    </div>
+}
