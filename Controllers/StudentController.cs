@@ -131,5 +131,6 @@ public ActionResult Index(string search, string course)
                 db.SaveChanges();
             }
             return RedirectToAction("Index");
+
         }
   }
